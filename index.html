@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5efe3" />
+  <title>Mansi &amp; Shival — Shubh Vivah</title>
+  <!-- Link preview when shared on WhatsApp (edit text; add assets/preview.jpg ~1200x630) -->
+  <meta property="og:title" content="Mansi weds Shival — you're invited 💌" />
+  <meta property="og:description" content="10–12 December 2026 · Gram Risda, Bilaspur. Tap to open your invitation." />
+  <meta property="og:image" content="assets/preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;700&family=Great+Vibes&family=Quicksand:wght@400..600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <!-- ?v=1 → bump this number (all 4 places) after each update so browsers fetch fresh files -->
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body class="locked">
+
+  <!-- Hidden SVG filter that gives every line a slightly hand-drawn wobble -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+  </svg>
+
+  <!-- ============ 1. ENVELOPE INTRO ============ -->
+  <div class="envelope-screen" id="envelope" role="dialog" aria-label="Open your invitation">
+    <button class="envelope" id="openEnvelope" aria-label="Tap to open the invitation">
+      <span class="env-back"></span>
+      <!-- <span class="env-card"><span class="env-card-text">Oui Do!</span></span> -->
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal" id="sealInitials">M&amp;S</span>
+    </button>
+    <p class="envelope-hint">you've got mail! <span>tap to open</span></p>
+  </div>
+  <script>
+  /* Opens the envelope instantly, even before the rest of the page has loaded. */
+  (function () {
+    var s = document.getElementById("envelope"), b = document.body, seen = false;
+    if (!s) return;
+    try { seen = sessionStorage.getItem("opened") === "1"; } catch (e) {}
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) seen = true;
+    function done() { window.__envOpened = true; b.classList.remove("locked"); document.dispatchEvent(new Event("envelope:opened")); }
+    if (seen) { s.parentNode.removeChild(s); done(); return; }
+    function open() {
+      if (s.classList.contains("open")) return;
+      s.classList.add("open");
+      try { sessionStorage.setItem("opened", "1"); } catch (e) {}
+      setTimeout(done, 1100);
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 2000);
+    }
+    s.addEventListener("click", open);
+  })();
+  </script>
+
+  <!-- ============ TOP NAV (desktop) + RSVP pill (phone) ============ -->
+  <nav class="topnav" id="topnav" aria-label="Sections">
+    <a href="#home" class="topnav-mark" data-names-short>M &amp; S</a>
+    <div class="topnav-links">
+      <a href="#invite">Invite</a><a href="#events">Celebrations</a><a href="#rsvp" class="btn-mini">RSVP</a>
+    </div>
+  </nav>
+  <a href="#rsvp" class="rsvp-pill" id="rsvpPill">RSVP <span aria-hidden="true">💌</span></a>
+
+  <main>
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero" id="home">
+      <div class="petals" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="blessing" data-bind="blessing"></p>
+          <div class="hero-doves" data-art="doves"></div>
+          <!-- <h1 class="headline" data-headline></h1> -->
+          <p class="hand tagline" data-bind="tagline"></p>
+          <p class="names">
+            <span data-bind="bride"></span>
+            <span class="amp">&amp;</span>
+            <span data-bind="groom"></span>
+          </p>
+          <p class="families"><span data-bind="brideFamily"></span><span data-bind="groomFamily"></span></p>
+          <p class="hero-meta"><span data-bind="dateText"></span><i>✦</i><span data-bind="cityText"></span></p>
+        </div>
+        <figure class="polaroid" data-gif="hero" data-fallback="couple">
+          <span class="tape t1"></span><span class="tape t2"></span>
+          <div class="polaroid-img"></div>
+          <figcaption class="hand" data-bind="heroPhotoCaption"></figcaption>
+        </figure>
+      </div>
+      <a href="#invite" class="scroll-cue" aria-label="Scroll down"><span class="hand">scroll</span><span data-art="arrow"></span></a>
+    </section>
+
+    <!-- ============ 3. INVITATION + COUNTDOWN ============ -->
+    <section class="invite section" id="invite">
+      <div data-art="divider" class="divider reveal"></div>
+      <p class="kicker reveal">you are cordially invited</p>
+      <p class="invite-text reveal" data-bind="invitationText"></p>
+      <div class="countdown reveal" id="countdown" aria-live="polite">
+        <div><b data-cd="d">00</b><span>days</span></div>
+        <div><b data-cd="h">00</b><span>hours</span></div>
+        <div><b data-cd="m">00</b><span>mins</span></div>
+        <div><b data-cd="s">00</b><span>secs</span></div>
+      </div>
+      <p class="hand countdown-note reveal">…until the baraat marches in! 🎺</p>
+    </section>
+
+    <!-- ============ 4. EVENTS ============ -->
+    <section class="events section" id="events">
+      <header class="section-head reveal">
+        <p class="kicker">order of the day</p>
+        <h2>Three days,<br /><em>one forever</em></h2>
+        <p class="hand">all ranks, all relatives — everyone's invited ✿</p>
+      </header>
+      <div class="timeline" id="timeline"><!-- filled from config.js --></div>
+    </section>
+
+    <!-- ============ 5. RSVP ============ -->
+    <section class="rsvp section" id="rsvp">
+      <header class="section-head reveal">
+        <!-- <h2>Will you say <em>oui</em> too?</h2> -->
+        <p class="hand" id="rsvpSub">kindly reply by <span data-bind="rsvp.deadline"></span></p>
+      </header>
+
+      <div class="rsvp-card reveal">
+        <span class="stamp" aria-hidden="true">💌<small>RSVP</small></span>
+        <form id="rsvpForm" novalidate>
+          <label class="field">
+            <span>Your name(s)</span>
+            <input name="name" required autocomplete="name" placeholder="e.g. Sharma family" />
+          </label>
+
+          <label class="field">
+            <span>Phone number <small>(so we can reach you)</small></span>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" />
+          </label>
+
+          <fieldset class="field" id="sideField">
+            <legend>You're coming from…</legend>
+            <div class="chips single" id="sideChips"></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Will you be joining us?</legend>
+            <div class="choice-cards">
+              <label><input type="radio" name="attending" value="yes" checked /><span><b>Reporting for duty!</b><i>wouldn't miss it</i></span></label>
+              <label><input type="radio" name="attending" value="no" /><span><b>Regretfully absent</b><i>blessings from afar</i></span></label>
+            </div>
+          </fieldset>
+
+          <div class="if-attending" id="ifAttending">
+            <div class="field">
+              <span class="label">Number of guests <small>(including you)</small></span>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+                <output id="guestCount">1</output>
+                <button type="button" data-step="1" aria-label="More guests">+</button>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Which celebrations will you attend?</legend>
+              <div class="chips" id="eventChips"></div>
+            </fieldset>
+
+            <fieldset class="field" id="foodField">
+              <legend>Food preference</legend>
+              <div class="chips single">
+                <label><input type="radio" name="food" value="Veg" /><span>Veg</span></label>
+                <label><input type="radio" name="food" value="Non-veg" /><span>Non-veg</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <label class="field">
+            <span>A note for the couple <small>(optional)</small></span>
+            <textarea name="message" rows="3" placeholder="Blessings, wishes, sangeet song requests…"></textarea>
+          </label>
+
+          <p class="form-error" id="formError" role="alert"></p>
+          <button class="btn-primary" type="submit" id="submitBtn">
+            <span class="btn-label">Send my RSVP</span> 
+          </button>
+          <p class="fine">You can change your reply any time by sending it again.</p>
+        </form>
+
+        <div class="rsvp-done" id="rsvpDone" hidden>
+          <figure class="done-fig" data-gif="thanks" data-fallback="fauji"><div class="polaroid-img"></div></figure>
+          <h3>Thank you</h3>
+          <p id="doneText">Your RSVP is in — </p>
+          <button class="btn-link" type="button" id="editRsvp">Edit my response</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. FOOTER ============ -->
+    <footer class="footer section">
+      <figure class="footer-art" data-gif="footer" data-fallback="fauji"><div class="polaroid-img"></div></figure>
+      <p class="hand footer-note reveal" data-bind="footerNote"></p>
+      <p class="footer-names reveal"><span data-bind="bride"></span> <em>&amp;</em> <span data-bind="groom"></span></p>
+      <p class="hashtag reveal" data-bind="hashtag"></p>
+    </footer>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/config.js?v=1"></script>
+  <script src="js/illustrations.js?v=1"></script>
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>
