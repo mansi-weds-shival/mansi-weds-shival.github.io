@@ -72,5 +72,3 @@ If a guest re-submits, you'll see two rows — the latest one is their current a
 
 **Nice WhatsApp preview:** add a `assets/preview.jpg` (1200×630) and, after hosting, change
 `og:image` in `index.html` to the full URL (e.g. `https://priya-arnab.netlify.app/assets/preview.jpg`).
-# mansi-weds-shival
-# mansi-weds-shival

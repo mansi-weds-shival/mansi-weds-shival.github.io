@@ -57,7 +57,7 @@ window.WEDDING = {
       date: "2026-12-10", start: "", end: "",
       venue: "Chandel Niwas, Gram Risda",
       address: "Distt. Bilaspur, Chhattisgarh",
-      mapsUrl: "https://maps.app.goo.gl/dbwMo9X494oF7YDk6",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Risda+Bilaspur+Chhattisgarh",
     },
     {
       name: "Devpujan & Haldi",
@@ -68,7 +68,7 @@ window.WEDDING = {
       date: "2026-12-11", start: "", end: "",
       venue: "Chandel Niwas, Gram Risda",
       address: "Distt. Bilaspur, Chhattisgarh",
-      mapsUrl: "https://maps.app.goo.gl/dbwMo9X494oF7YDk6",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Risda+Bilaspur+Chhattisgarh",
     },
     {
       name: "Sangeet",
@@ -79,7 +79,7 @@ window.WEDDING = {
       date: "2026-12-11", start: "", end: "",
       venue: "Chandel Niwas, Gram Risda",
       address: "Distt. Bilaspur, Chhattisgarh",
-      mapsUrl: "https://maps.app.goo.gl/dbwMo9X494oF7YDk6",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Risda+Bilaspur+Chhattisgarh",
     },
     {
       name: "Baraat & Panigrahan",
@@ -91,7 +91,7 @@ window.WEDDING = {
       timeText: "",            // e.g. "Shubh lagna at 9:30 PM"
       venue: "Chandel Niwas, Gram Risda",
       address: "Distt. Bilaspur, Chhattisgarh",
-      mapsUrl: "https://maps.app.goo.gl/dbwMo9X494oF7YDk6",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Risda+Bilaspur+Chhattisgarh",
     },
   ],
 
